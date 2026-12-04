@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f7b5f">
+<title>حاسبة السعرات الحرارية</title>
+<meta name="description" content="اعرف احتياجك اليومي من السعرات على حسب وزنك ونشاطك">
+<style>:root{--accent:#0f7b5f}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#f4f6fa;color:#1b2233;line-height:1.65}
+header{background:var(--accent);color:#fff;padding:22px 16px;text-align:center}header h1{margin:0;font-size:1.45rem}header p{margin:6px 0 0;opacity:.92;font-size:.95rem}
+main{max-width:520px;margin:0 auto;padding:14px 14px 30px}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 6px #0001;margin-bottom:14px}
+label{display:block;font-weight:600;font-size:.95rem;margin:10px 0 6px}
+input,select{width:100%;padding:13px;border:1.5px solid #cfd6e6;border-radius:12px;font-size:1rem;font-family:inherit;background:#fff}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:var(--accent);color:#fff;font-size:1.05rem;font-weight:700;margin-top:14px;cursor:pointer;font-family:inherit}
+button.sec{background:#eceff7;color:var(--accent);margin-top:8px}
+.out{font-size:1rem}.out div{padding:9px 0;border-bottom:1px solid #eef1f7;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.out div:last-child{border-bottom:0}.out b{font-size:1.15rem;color:var(--accent);direction:ltr;display:inline-block}
+.note{font-size:.85rem;color:#5a6480;margin:6px 0 0}
+.ad-slot{display:none}.ad-slot.on{display:block;width:100%;max-width:420px;overflow:hidden;margin:14px auto;min-height:60px;text-align:center}
+footer{text-align:center;padding:16px 0 28px}footer a{color:#8892a8;font-size:.85rem;text-decoration:none}
+</style></head><body>
+<header><h1 data-cms="title">حاسبة السعرات الحرارية</h1><p data-cms="subtitle">اعرف احتياجك اليومي من السعرات على حسب وزنك ونشاطك</p></header>
+<div class="ad-slot" data-slot="top"></div>
+<main>
+<div class="card">
+<label>النوع</label><select id="sex"><option value="m">ذكر</option><option value="f">أنثى</option></select>
+<label>العمر (سنة)</label><input id="age" type="number" inputmode="numeric" min="10" max="100" placeholder="مثال: 30">
+<label>الطول (سم)</label><input id="h" type="number" inputmode="numeric" min="100" max="230" placeholder="مثال: 175">
+<label>الوزن (كجم)</label><input id="w" type="number" inputmode="decimal" min="30" max="250" placeholder="مثال: 80">
+<label>مستوى الحركة</label><select id="act">
+<option value="1.2">قليل الحركة (شغل مكتبي)</option>
+<option value="1.375">حركة خفيفة (رياضة 1-3 أيام)</option>
+<option value="1.55" selected>حركة متوسطة (3-5 أيام)</option>
+<option value="1.725">حركة عالية (6-7 أيام)</option>
+<option value="1.9">حركة عالية جداً (شغل بدني + تمرين)</option>
+</select>
+<button id="go">احسب السعرات</button>
+</div>
+<div class="card"><h2 style="margin:0 0 6px;font-size:1.1rem">النتيجة</h2><div class="out" id="out"><p class="note">اكتب بياناتك واضغط احسب.</p></div></div>
+<div class="ad-slot" data-slot="mid"></div>
+<p class="note" data-cms="note">الحساب تقديري بمعادلة Mifflin-St Jeor ومش بديل عن استشارة أخصائي تغذية أو دكتور.</p>
+<div class="ad-slot" data-slot="bottom"></div>
+</main>
+<footer><a href="admin.html">لوحة تحكم الموقع</a></footer>
+<script src="ads.config.js"></script><script src="ads.js"></script><script src="cms.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const f=x=>Math.round(x).toLocaleString("ar-EG");
+function calc(){
+  const sex=$("sex").value, age=parseFloat($("age").value)||0, h=parseFloat($("h").value)||0, w=parseFloat($("w").value)||0;
+  const k=parseFloat($("act").value)||1.55;
+  if(!age||!h||!w){$("out").innerHTML='<p class="note">اكتب العمر والطول والوزن.</p>';return}
+  const bmr=10*w+6.25*h-5*age+(sex==="m"?5:-161);
+  const tdee=bmr*k;
+  $("out").innerHTML=
+   '<div><span>سعرات الراحة (BMR)</span><b>'+f(bmr)+'</b></div>'+
+   '<div><span>احتياجك اليومي (TDEE)</span><b>'+f(tdee)+'</b></div>'+
+   '<div><span>لخسارة حوالي 0.5 كجم أسبوعياً</span><b>'+f(tdee-500)+'</b></div>'+
+   '<div><span>لخسارة حوالي 0.25 كجم أسبوعياً</span><b>'+f(tdee-250)+'</b></div>'+
+   '<div><span>لزيادة وزن تدريجية</span><b>'+f(tdee+300)+'</b></div>'+
+   '<div><span>بروتين مقترح (1.6 جم/كجم)</span><b>'+f(w*1.6)+' جم</b></div>';
+}
+$("go").onclick=calc;
+
+</script></body></html>
